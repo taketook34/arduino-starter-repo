@@ -35,7 +35,11 @@ OBJ=$(BUILD_DIR)/main.o \
     $(BUILD_DIR)/wiring.o \
     $(BUILD_DIR)/wiring_digital.o \
     $(BUILD_DIR)/wiring_analog.o \
-    $(BUILD_DIR)/hooks.o
+    $(BUILD_DIR)/hooks.o \
+	$(BUILD_DIR)/HardwareSerial.o \
+    $(BUILD_DIR)/HardwareSerial0.o \
+	$(BUILD_DIR)/Print.o \
+	$(BUILD_DIR)/Stream.o
 
 # === Build Targets ===
 
@@ -62,6 +66,18 @@ $(BUILD_DIR)/wiring_analog.o: $(CORE_PATH)/wiring_analog.c | $(BUILD_DIR)
 
 $(BUILD_DIR)/hooks.o: $(CORE_PATH)/hooks.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/HardwareSerial.o: $(CORE_PATH)/HardwareSerial.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/HardwareSerial0.o: $(CORE_PATH)/HardwareSerial0.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/Print.o: $(CORE_PATH)/Print.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/Stream.o: $(CORE_PATH)/Stream.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(TARGET).elf: $(OBJ)
 	$(CXX) $(LDFLAGS) $^ -o $@

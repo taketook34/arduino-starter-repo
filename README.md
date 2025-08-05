@@ -41,3 +41,12 @@ Clean
 ```
 make clean
 ```
+
+### Work with serial
+If you use Serial
+To read data from serial console
+```
+sudo dnf install minicom
+sudo minicom -D /dev/ttyUSB0 -b 115200
+```
+Warning: You can't flash Arduino when you use minicom
